@@ -7,7 +7,7 @@
       "reusing"
     ],
     "icon": [
-      "infinity.svg",
+      "infinity.svg"
     ],
     "desc_short": "Open science registry of research data repositories from all academic disciplines. It acts as a search index designed to help find, overview, and reference trustworthy platforms for storing and sharing research data.",
     "link": "https://www.re3data.org/"
