@@ -5,12 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Data lifecycle</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="christmas.css">
   <script src="data.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="christmas.js" defer></script>
 </head>
   
 <body>
-  
+  <div class="snowflakes" aria-hidden="true">
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+    <span>❄</span>
+    <span>❅</span>
+  </div>
+  <button id="snow-toggle"
+        type="button"
+        aria-label="Turn off snowfall"
+        aria-pressed="true"
+        data-tooltip="Turn off Christmas snowfall">
+    🎄
+  </button>
   <div class="title-wrapper">
     <img src="icons/data_management.svg" alt="Data Management" class="title-image mirror">
     <h1 class="main-title">Catalogue of Data Management Tools</h1>

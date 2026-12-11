@@ -1,0 +1,182 @@
+
+/* ===================================
+   CHRISTMAS SNOWFALL
+   Data Management Tools Catalogue
+   =================================== */
+
+.snowflakes {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.snowflakes span {
+    position: absolute;
+    top: -30px;
+    display: block;
+    color: #b8cbd8;
+    font-size: 17px;
+    opacity: 0.8;
+    animation: snow-fall linear infinite;
+}
+
+/* Individual snowflake positions and speeds */
+
+.snowflakes span:nth-child(1) {
+    left: 5%;
+    animation-duration: 12s;
+    animation-delay: -2s;
+}
+
+.snowflakes span:nth-child(2) {
+    left: 15%;
+    font-size: 12px;
+    animation-duration: 16s;
+    animation-delay: -8s;
+}
+
+.snowflakes span:nth-child(3) {
+    left: 25%;
+    animation-duration: 14s;
+    animation-delay: -5s;
+}
+
+.snowflakes span:nth-child(4) {
+    left: 35%;
+    font-size: 13px;
+    animation-duration: 18s;
+    animation-delay: -12s;
+}
+
+.snowflakes span:nth-child(5) {
+    left: 45%;
+    animation-duration: 13s;
+    animation-delay: -3s;
+}
+
+.snowflakes span:nth-child(6) {
+    left: 55%;
+    font-size: 12px;
+    animation-duration: 17s;
+    animation-delay: -10s;
+}
+
+.snowflakes span:nth-child(7) {
+    left: 65%;
+    animation-duration: 15s;
+    animation-delay: -6s;
+}
+
+.snowflakes span:nth-child(8) {
+    left: 75%;
+    font-size: 13px;
+    animation-duration: 19s;
+    animation-delay: -14s;
+}
+
+.snowflakes span:nth-child(9) {
+    left: 85%;
+    animation-duration: 12s;
+    animation-delay: -4s;
+}
+
+.snowflakes span:nth-child(10) {
+    left: 95%;
+    font-size: 12px;
+    animation-duration: 16s;
+    animation-delay: -9s;
+}
+
+/* Falling animation */
+
+@keyframes snow-fall {
+    0% {
+        transform: translate(0, -30px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(35px, 105vh) rotate(360deg);
+    }
+}
+
+
+/* Christmas tree toggle button */
+
+#snow-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000000;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    border: 1px solid #d5e0e5;
+    border-radius: 50%;
+
+    font-size: 23px;
+    cursor: pointer;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+    transition: transform 0.2s ease,
+                background 0.2s ease;
+}
+
+#snow-toggle:hover {
+    transform: scale(1.1);
+    background: #f0f5f2;
+}
+
+#snow-toggle:focus-visible {
+    outline: 3px solid #56866b;
+    outline-offset: 3px;
+}
+
+#snow-toggle.snow-off {
+    opacity: 0.8;
+}
+
+/* Hide snowfall when switched off */
+
+.snowflakes.snow-off {
+    display: none;
+}
+
+/* Custom tooltip */
+#snow-toggle::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 12px);
+    transform: translate(5px, -50%);
+
+    padding: 8px 12px;
+    background: #002E59;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: normal;
+    white-space: nowrap;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+#snow-toggle:hover::after,
+#snow-toggle:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+}
